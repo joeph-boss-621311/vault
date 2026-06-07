@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vault — My Shipments</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="app-body" data-role="user">
+
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="brand__mark">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="5"  stroke="currentColor" stroke-width="2"/>
+          <path d="M16 5V8M16 24V27M5 16H8M24 16H27M8.5 8.5L10.5 10.5M21.5 21.5L23.5 23.5M8.5 23.5L10.5 21.5M21.5 10.5L23.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__name">Vault</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <p class="sidebar__heading">Tracking</p>
+      <a href="#shipments" class="nav-link is-active" data-section="shipments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12l8.73-5.04M12 22V12"/></svg>
+        <span>My Shipments</span>
+      </a>
+      <a href="#track" class="nav-link" data-section="track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Live Tracking</span>
+      </a>
+      <a href="#history" class="nav-link" data-section="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5M12 7v5l3 3"/></svg>
+        <span>History</span>
+      </a>
+
+      <p class="sidebar__heading">You</p>
+      <a href="#notifications" class="nav-link" data-section="notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span>Notifications</span>
+        <span class="nav-badge" id="notif-badge" hidden>0</span>
+      </a>
+      <a href="#profile" class="nav-link" data-section="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profile</span>
+      </a>
+      <a href="#support" class="nav-link" data-section="support">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+        <span>Support</span>
+      </a>
+
+      <button class="nav-link nav-link--logout" id="logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        <span>Sign out</span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="icon-btn topbar__menu" id="menu-toggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <div class="topbar__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="user-search" placeholder="Search by tracking ID…" />
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" aria-label="Notifications" id="topbar-notif-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge-dot" id="topbar-notif-dot" hidden></span>
+        </button>
+        <div class="user-chip">
+          <span class="user-chip__avatar" id="user-avatar">U</span>
+          <div class="user-chip__meta">
+            <strong id="user-name">Customer</strong>
+            <small id="user-email">user@example.com</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ========== MY SHIPMENTS ========== -->
+      <section class="view is-active" data-view="shipments">
+        <div class="view__head">
+          <div>
+          <p class="eyebrow">Vault Dashboard</p>
+          <h1 class="view__title" id="welcome-title">Your shipments</h1>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="shipments-search" class="filter-input" placeholder="Search by tracking ID or item…" />
+          <select id="shipments-filter" class="filter-select">
+            <option value="active">Active shipments</option>
+            <option value="all">All shipments</option>
+            <option value="delivered">Delivered</option>
+          </select>
+        </div>
+
+        <div id="shipments-grid" class="shipments-grid">
+          <div class="loader-row"><div class="spinner"></div><span>Loading your shipments…</span></div>
+        </div>
+      </section>
+
+      <!-- ========== LIVE TRACKING ========== -->
+      <section class="view" data-view="track">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Live Tracking</p>
+            <h1 class="view__title" id="track-title">Select a shipment</h1>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--ghost" data-jump="shipments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              All shipments
+            </button>
+          </div>
+        </div>
+
+        <div id="track-content">
+          <div class="placeholder-block">
+            <p>Select a shipment from "My Shipments" to view its live tracking.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== HISTORY ========== -->
+      <section class="view" data-view="history">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Archive</p>
+            <h1 class="view__title">Delivery History</h1>
+          </div>
+        </div>
+        <div id="history-grid" class="shipments-grid">
+          <div class="loader-row"><div class="spinner"></div><span>Loading…</span></div>
+        </div>
+      </section>
+
+      <!-- ========== NOTIFICATIONS ========== -->
+      <section class="view" data-view="notifications">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Updates</p>
+            <h1 class="view__title">Notifications</h1>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--ghost btn--sm" id="mark-all-read">Mark all as read</button>
+          </div>
+        </div>
+        <div id="notifications-list" class="notif-list">
+          <div class="loader-row"><div class="spinner"></div><span>Loading…</span></div>
+        </div>
+      </section>
+
+      <!-- ========== PROFILE ========== -->
+      <section class="view" data-view="profile">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h1 class="view__title">Profile</h1>
+          </div>
+        </div>
+
+        <form id="user-profile-form" class="form-grid">
+          <div class="form-section">
+            <h3 class="form-section__title">Personal Details</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="profile-name">Full name</label>
+                <input id="profile-name" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="profile-email">Email</label>
+                <input id="profile-email" type="email" disabled />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="profile-phone">Phone</label>
+                <input id="profile-phone" type="tel" placeholder="+234…" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Save Changes</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="panel" style="margin-top: 16px;">
+          <div class="panel__head"><h3 class="panel__title">Password</h3></div>
+          <p style="color: var(--text-dim); font-size: 13.5px; line-height: 1.6;">
+            For security, only Vault administrators can reset account passwords.
+            <a href="#support" style="color: var(--gold);">Contact support</a> if you need yours changed.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== SUPPORT ========== -->
+      <section class="view" data-view="support">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Help</p>
+            <h1 class="view__title">Support</h1>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Contact</h3></div>
+            <p style="color: var(--text-dim); font-size: 14px; line-height: 1.7;">
+              Need help with a shipment, lost a code, or have a question?
+              We're here for you.
+            </p>
+            <div class="contact-rows">
+              <a href="mailto:support@vault.app" class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                <div><strong>Email</strong><span>support@vault.app</span></div>
+              </a>
+              <a href="https://wa.me/2349159234190" class="contact-row" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+                <div><strong>WhatsApp</strong><span>+234 915 923 4190</span></div>
+              </a>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Frequently Asked</h3></div>
+            <details class="faq-item">
+              <summary>How do unlock codes work?</summary>
+              <p>Each time your shipment reaches a new checkpoint, our team sends you a confidential 6-character code via WhatsApp or email. Enter it on the Live Tracking page to unlock that checkpoint and see the latest details on your shipment's progress.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What's a checkpoint?</summary>
+              <p>A checkpoint is any significant point on your shipment's journey — pickup, customs, border crossings, transit hubs, final delivery. Unlike fixed-template tracking, Vault routes are tailored per shipment, so the checkpoints reflect the actual journey of your specific package.</p>
+            </details>
+            <details class="faq-item">
+              <summary>I lost my code. What do I do?</summary>
+              <p>Contact us via WhatsApp or email with your tracking ID. We'll resend the code immediately after verifying your identity.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Is my information secure?</summary>
+              <p>Yes. Vault is built around discretion. Your shipment details are visible only to you, protected by encrypted authentication and individual unlock codes per checkpoint. We don't share your shipping data with anyone.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="assets/js/user.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

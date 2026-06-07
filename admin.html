@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vault — Admin Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="app-body" data-role="admin">
+
+  <!-- Mobile sidebar backdrop -->
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="brand__mark">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
+          <circle cx="16" cy="16" r="5"  stroke="currentColor" stroke-width="2"/>
+          <path d="M16 5V8M16 24V27M5 16H8M24 16H27M8.5 8.5L10.5 10.5M21.5 21.5L23.5 23.5M8.5 23.5L10.5 21.5M21.5 10.5L23.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand__name">Vault</span>
+      <span class="role-pill">Admin</span>
+    </div>
+
+    <nav class="sidebar__nav">
+      <p class="sidebar__heading">Workspace</p>
+      <a href="#overview" class="nav-link is-active" data-section="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#create" class="nav-link" data-section="create">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Create Order</span>
+      </a>
+      <a href="#orders" class="nav-link" data-section="orders">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12l8.73-5.04M12 22V12"/></svg>
+        <span>Manage Orders</span>
+      </a>
+      <a href="#users" class="nav-link" data-section="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <span>Users</span>
+      </a>
+
+      <p class="sidebar__heading">Insights</p>
+      <a href="#analytics" class="nav-link" data-section="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a href="#activity" class="nav-link" data-section="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        <span>Activity Log</span>
+      </a>
+
+      <p class="sidebar__heading">Account</p>
+      <a href="#settings" class="nav-link" data-section="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+      <button class="nav-link nav-link--logout" id="logout-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        <span>Sign out</span>
+      </button>
+    </nav>
+  </aside>
+
+  <div class="app-main">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="icon-btn topbar__menu" id="menu-toggle" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <div class="topbar__search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="search" id="global-search" placeholder="Search orders, tracking IDs, users…" />
+      </div>
+
+      <div class="topbar__actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="badge-dot"></span>
+        </button>
+        <div class="user-chip">
+          <span class="user-chip__avatar" id="admin-avatar">A</span>
+          <div class="user-chip__meta">
+            <strong id="admin-name">Admin</strong>
+            <small id="admin-email">admin@vault.app</small>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ============== OVERVIEW ============== -->
+      <section class="view is-active" data-view="overview">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Dashboard</p>
+            <h1 class="view__title">Overview</h1>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--primary" data-jump="create">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New Order
+            </button>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <p class="stat-card__label">Total Orders</p>
+            <h3 class="stat-card__value" id="stat-total">—</h3>
+            <span class="stat-card__delta">All time</span>
+          </article>
+          <article class="stat-card">
+            <p class="stat-card__label">In Transit</p>
+            <h3 class="stat-card__value" id="stat-active">—</h3>
+            <span class="stat-card__delta">Currently moving</span>
+          </article>
+          <article class="stat-card">
+            <p class="stat-card__label">Delivered</p>
+            <h3 class="stat-card__value" id="stat-delivered">—</h3>
+            <span class="stat-card__delta">Successfully completed</span>
+          </article>
+          <article class="stat-card">
+            <p class="stat-card__label">Active Users</p>
+            <h3 class="stat-card__value" id="stat-users">—</h3>
+            <span class="stat-card__delta">Registered customers</span>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h3 class="panel__title">Recent Orders</h3>
+            <button class="btn btn--ghost btn--sm" data-jump="orders">View all</button>
+          </div>
+          <div id="recent-orders" class="recent-list">
+            <div class="loader-row"><div class="spinner"></div><span>Loading…</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== CREATE ORDER ============== -->
+      <section class="view" data-view="create">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">New Shipment</p>
+            <h1 class="view__title">Create Order</h1>
+          </div>
+        </div>
+
+        <form id="create-order-form" class="form-grid" autocomplete="off">
+
+          <div class="form-section">
+            <h3 class="form-section__title">Customer</h3>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="order-user">Assign to user *</label>
+                <select id="order-user" required>
+                  <option value="">Loading users…</option>
+                </select>
+                <p class="form-hint">Pick the customer who'll track this shipment.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section__title">Item Details</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="item-name">Item name *</label>
+                <input id="item-name" type="text" required maxlength="120" placeholder="e.g. iPhone 15 Pro" />
+              </div>
+              <div class="form-field">
+                <label for="item-quantity">Quantity</label>
+                <input id="item-quantity" type="number" min="1" value="1" />
+              </div>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="item-weight">Weight (kg)</label>
+                <input id="item-weight" type="number" step="0.01" min="0" placeholder="0.00" />
+              </div>
+              <div class="form-field">
+                <label for="item-eta">Estimated delivery</label>
+                <input id="item-eta" type="date" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="item-description">Description</label>
+                <textarea id="item-description" rows="3" maxlength="500" placeholder="Optional notes about the item, packaging, special handling…"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section__title">Origin</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="origin-country">Country *</label>
+                <select id="origin-country" required>
+                  <option value="">Select country…</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="origin-city">City *</label>
+                <select id="origin-city" required disabled>
+                  <option value="">Select country first…</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section__title">Destination</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="dest-country">Country *</label>
+                <select id="dest-country" required>
+                  <option value="">Select country…</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="dest-city">City *</label>
+                <select id="dest-city" required disabled>
+                  <option value="">Select country first…</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn--ghost">Reset</button>
+            <button type="submit" class="btn btn--primary" id="create-order-submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              Create Order
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============== MANAGE ORDERS ============== -->
+      <section class="view" data-view="orders">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Operations</p>
+            <h1 class="view__title">Manage Orders</h1>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--primary" data-jump="create">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              New Order
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="orders-search" class="filter-input" placeholder="Search by tracking ID, item, or customer…" />
+          <select id="orders-status-filter" class="filter-select">
+            <option value="">All statuses</option>
+            <option value="active">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="on_hold">On Hold</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tracking ID</th>
+                  <th>Item</th>
+                  <th>Customer</th>
+                  <th>Route</th>
+                  <th>Stage</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr><td colspan="8" class="td-loading"><div class="loader-row"><div class="spinner"></div><span>Loading orders…</span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== USERS ============== -->
+      <section class="view" data-view="users">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">People</p>
+            <h1 class="view__title">Users</h1>
+          </div>
+          <div class="view__actions">
+            <button class="btn btn--primary" id="add-user-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+              Add User
+            </button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="users-search" class="filter-input" placeholder="Search by name or email…" />
+          <select id="users-role-filter" class="filter-select">
+            <option value="">All roles</option>
+            <option value="admin">Admins</option>
+            <option value="user">Customers</option>
+          </select>
+        </div>
+
+        <div class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Joined</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="5" class="td-loading"><div class="loader-row"><div class="spinner"></div><span>Loading users…</span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== ANALYTICS ============== -->
+      <section class="view" data-view="analytics">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Insights</p>
+            <h1 class="view__title">Analytics</h1>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Orders by Status</h3></div>
+            <div id="chart-status" class="chart-area"><div class="loader-row"><div class="spinner"></div><span>Loading…</span></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Orders Last 30 Days</h3></div>
+            <div id="chart-timeline" class="chart-area"><div class="loader-row"><div class="spinner"></div><span>Loading…</span></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Top Destinations</h3></div>
+            <div id="chart-destinations" class="chart-area"><div class="loader-row"><div class="spinner"></div><span>Loading…</span></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel__head"><h3 class="panel__title">Stage Distribution</h3></div>
+            <div id="chart-stages" class="chart-area"><div class="loader-row"><div class="spinner"></div><span>Loading…</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== ACTIVITY LOG ============== -->
+      <section class="view" data-view="activity">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Audit</p>
+            <h1 class="view__title">Activity Log</h1>
+          </div>
+        </div>
+        <div class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Action</th>
+                  <th>Details</th>
+                  <th>Admin</th>
+                </tr>
+              </thead>
+              <tbody id="activity-tbody">
+                <tr><td colspan="4" class="td-loading"><div class="loader-row"><div class="spinner"></div><span>Loading activity…</span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== SETTINGS ============== -->
+      <section class="view" data-view="settings">
+        <div class="view__head">
+          <div>
+            <p class="eyebrow">Account</p>
+            <h1 class="view__title">Settings</h1>
+          </div>
+        </div>
+
+        <form id="settings-profile-form" class="form-grid">
+          <div class="form-section">
+            <h3 class="form-section__title">Profile</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="settings-name">Full name</label>
+                <input id="settings-name" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="settings-email">Email</label>
+                <input id="settings-email" type="email" disabled />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="settings-phone">Phone</label>
+                <input id="settings-phone" type="tel" placeholder="+234…" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Save Profile</button>
+            </div>
+          </div>
+        </form>
+
+        <form id="settings-password-form" class="form-grid">
+          <div class="form-section">
+            <h3 class="form-section__title">Change Password</h3>
+            <div class="form-row form-row--2">
+              <div class="form-field">
+                <label for="new-password">New password</label>
+                <input id="new-password" type="password" minlength="6" autocomplete="new-password" />
+              </div>
+              <div class="form-field">
+                <label for="confirm-password">Confirm password</label>
+                <input id="confirm-password" type="password" minlength="6" autocomplete="new-password" />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Update Password</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="assets/js/admin.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

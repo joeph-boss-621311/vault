@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vault — Sign In</title>
+  <meta name="description" content="Vault. Discrete logistics for what matters most." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="auth-body">
+
+  <!-- Background atmosphere -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--gold"></div>
+  <div class="bg-glow bg-glow--navy"></div>
+
+  <main class="auth-wrapper">
+
+    <!-- Brand panel (left) -->
+    <section class="auth-brand">
+      <div class="auth-brand__inner">
+        <a href="index.html" class="brand">
+          <span class="brand__mark">
+            <!-- Vault dial logo -->
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="2"/>
+              <circle cx="16" cy="16" r="5"  stroke="currentColor" stroke-width="2"/>
+              <path d="M16 5V8M16 24V27M5 16H8M24 16H27M8.5 8.5L10.5 10.5M21.5 21.5L23.5 23.5M8.5 23.5L10.5 21.5M21.5 10.5L23.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand__name">Vault</span>
+        </a>
+
+        <div class="auth-brand__hero">
+          <p class="auth-brand__eyebrow">Classified Logistics</p>
+          <h1 class="auth-brand__title">
+            For what matters.<br/>
+            <span class="text-gold">Tracked. Sealed. Yours.</span>
+          </h1>
+          <p class="auth-brand__lead">
+            Vault is a private courier service for sensitive, high-value, and confidential shipments — with checkpoint-by-checkpoint tracking and code-protected updates only you can access.
+          </p>
+        </div>
+
+        <ul class="auth-brand__features">
+          <li>
+            <span class="feat-dot"></span>
+            <div>
+              <strong>Encrypted Checkpoints</strong>
+              <p>Each step of your shipment unlocks with a private code.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feat-dot"></span>
+            <div>
+              <strong>Discrete Tracking</strong>
+              <p>No public visibility — your shipment is yours alone.</p>
+            </div>
+          </li>
+          <li>
+            <span class="feat-dot"></span>
+            <div>
+              <strong>Custom Routes</strong>
+              <p>Each shipment gets a tailored path — not a fixed template.</p>
+            </div>
+          </li>
+        </ul>
+
+        <p class="auth-brand__footer">
+          &copy; <span id="year"></span> Vault. Confidential. Always.
+        </p>
+      </div>
+    </section>
+
+    <!-- Form panel (right) -->
+    <section class="auth-panel">
+      <div class="auth-card">
+
+        <header class="auth-card__head">
+          <span class="auth-card__pill">Authorized Access</span>
+          <h2 class="auth-card__title">Welcome back</h2>
+          <p class="auth-card__sub">Sign in to access your private dashboard.</p>
+        </header>
+
+        <form id="signin-form" class="auth-form" autocomplete="on" novalidate>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <div class="field__input">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <path d="M22 6l-10 7L2 6"/>
+              </svg>
+              <input id="email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field__label-row">
+              <label for="password">Password</label>
+              <a href="#" class="field__link">Forgot password?</a>
+            </div>
+            <div class="field__input">
+              <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              <input id="password" name="password" type="password" required placeholder="Enter your password" />
+              <button type="button" class="field__toggle" aria-label="Show password" data-toggle-password>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label class="checkbox">
+              <input type="checkbox" name="remember" />
+              <span class="checkbox__box"></span>
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--full">
+            <span>Access Vault</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
+
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <p class="auth-card__hint">
+          Need an account?
+          <a href="#">Contact your administrator</a>
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="assets/js/supabase-client.js"></script>
+  <script type="module" src="assets/js/auth.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
